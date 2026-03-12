@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Tetris</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="game-container">
+        <div class="left-panel">
+            <h1>TETRIS</h1>
+            <div class="score-board">
+                <div class="score-label">SKOR</div>
+                <div id="score" class="score-value">0</div>
+            </div>
+            <div class="score-board">
+                <div class="score-label">LEVEL</div>
+                <div id="level" class="score-value">1</div>
+            </div>
+            <div class="score-board">
+                <div class="score-label">BARIS</div>
+                <div id="lines" class="score-value">0</div>
+            </div>
+            <div id="combo-container" class="score-board hidden-combo">
+                <div class="score-label">COMBO</div>
+                <div id="combo" class="score-value combo-text">0x</div>
+            </div>
+            <div class="next-piece-container" style="margin-top: 10px;">
+                <div class="score-label">DISIMPAN (C)</div>
+                <canvas id="hold-piece" width="120" height="120"></canvas>
+            </div>
+        </div>
+        <div class="center-panel">
+            <canvas id="tetris" width="300" height="600"></canvas>
+            <div id="game-over" class="overlay hidden">
+                <h2>GAME OVER</h2>
+                <p>Skor Akhir: <span id="final-score">0</span></p>
+                <button id="restart-btn">Main Lagi</button>
+            </div>
+            <div id="start-screen" class="overlay">
+                <h2>SIAP MAIN?</h2>
+                <button id="start-btn">Mulai</button>
+            </div>
+        </div>
+        <div class="right-panel">
+            <div class="next-piece-container">
+                <div class="score-label">SELANJUTNYA</div>
+                <canvas id="next-piece" width="120" height="120"></canvas>
+            </div>
+            <div class="controls">
+                <h3>Kontrol</h3>
+                <p><span>← →</span> : Geser</p>
+                <p><span>↑</span> : Putar</p>
+                <p><span>↓</span> : Turun Cepat</p>
+                <p><span>Spasi</span> : Jatuh Cepat</p>
+                <p><span>C</span> : Simpan Blok</p>
+                <div class="sensitivity-setting">
+                    <label for="sensitivity">Sensitivitas Gerak</label>
+                    <input type="range" id="sensitivity" min="1" max="10" value="5">
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
